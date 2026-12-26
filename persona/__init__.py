@@ -21,6 +21,7 @@ from .genome import (
     mutate_genome,
     train_genome,
 )
+from .dna_v2 import ArtificialDNA, DnaV2Error, FakeProvider, create_provider, register_provider
 from .keys import OwnerKeys
 from .memory import MemoryStore
 
@@ -28,6 +29,11 @@ __version__ = "0.1.0"
 
 __all__ = [
     "__version__",
+    "ArtificialDNA",
+    "DnaV2Error",
+    "FakeProvider",
+    "create_provider",
+    "register_provider",
     "DnaError",
     "FeedbackSignal",
     "Genome",

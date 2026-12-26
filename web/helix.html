@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Persona DNA — helix viewer (prototype)</title>
+<style>body{font-family:system-ui;background:#0b0e14;color:#e6e6e6;margin:2rem}
+canvas{background:#111722;border-radius:12px}button,input{margin:.3rem}</style></head>
+<body><h1>Artificial DNA — double helix</h1>
+<p>Prototype: load a DNA v2 JSON export, view 46 chromosomes
+(23 user + 23 assistant) as a helix, train synthetic trait genes.
+Synthetic data only; user chromosomes are traits-only by default.</p>
+<input type="file" id="file" accept=".json">
+<button id="demo">Load synthetic demo</button>
+<button id="train">Train synthetic warmth +0.1</button>
+<pre id="out"></pre><canvas id="c" width="900" height="420"></canvas>
+<script>
+let dna=null;
+function demo(){dna={schema:2,revision:0,chromosomes:[]};
+ for(const side of["user","assistant"])for(let i=1;i<=23;i++)
+  dna.chromosomes.push({side,index:i,genes:{}}); 
+ dna.chromosomes[23].genes.warmth={value:.7};draw();}
+function draw(){const x=document.getElementById('c').getContext('2d');
+ x.clearRect(0,0,900,420);if(!dna)return;
+ dna.chromosomes.forEach((ch,i)=>{const t=i/46*Math.PI*6,px=60+i*17;
+  const y1=210+Math.sin(t)*130,y2=210-Math.sin(t)*130;
+  x.strokeStyle='#3a4a63';x.beginPath();x.moveTo(px,y1);x.lineTo(px,y2);x.stroke();
+  x.fillStyle=ch.side==='user'?'#4da3ff':'#ffb84d';
+  x.beginPath();x.arc(px,y1,7,0,7);x.fill();
+  x.beginPath();x.arc(px,y2,7,0,7);x.fill();
+  if(Object.keys(ch.genes).length){x.fillStyle='#fff';
+   x.fillText(ch.side+'-'+ch.index,px-18,30);}});
+ document.getElementById('out').textContent=
+  'chromosomes: '+dna.chromosomes.length+' revision: '+(dna.revision||0);}
+document.getElementById('demo').onclick=demo;
+document.getElementById('train').onclick=()=>{if(!dna)demo();
+ const g=dna.chromosomes[23].genes.warmth||{value:.5};
+ g.value=Math.min(1,g.value+.1);dna.chromosomes[23].genes.warmth=g;
+ dna.revision=(dna.revision||0)+1;draw();};
+document.getElementById('file').onchange=async e=>{
+ dna=JSON.parse(await e.target.files[0].text());draw();};
+demo();
+</script></body></html>
