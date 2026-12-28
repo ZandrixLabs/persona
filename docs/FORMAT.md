@@ -1,5 +1,8 @@
 # .dna format v0
 
+New to the format? Start with `docs/DNA_FILE.md` for a plain-language
+overview.
+
 As implemented in `persona/bundle.py`, shipping with 0.1.0
 This
 describes the prototype, not
