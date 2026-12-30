@@ -15,7 +15,9 @@ Gene names stay readable and values are integer percents. The core
 prefix (locked, identity and style genes) is byte-stable for the same
 genome, so a local engine such as llmforge can reuse its prefix cache.
 Volatile task genes render last, after the `|` separator, so a task
-change does not invalidate the cached core.
+change does not invalidate the cached core. llmforge running locally
+is the default path for this prefix; a cloud provider is used only
+if the caller explicitly routes it there.
 
 ## Ceiling and shedding
 
