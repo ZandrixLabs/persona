@@ -23,6 +23,16 @@ from .genome import (
 )
 from .keys import OwnerKeys
 from .memory import MemoryStore
+from .phenotype_compiler import (
+    BudgetAccountant,
+    BudgetExceeded,
+    CompileRefused,
+    Gene,
+    PhenotypeCompiler,
+    count_tokens,
+    estimate_tokens,
+)
+from .phenotype_compiler import Phenotype as CompiledPhenotype
 
 __version__ = "0.1.0"
 
@@ -48,4 +58,12 @@ __all__ = [
     "save_dna",
     "train_genome",
     "verify_and_load",
+    "BudgetAccountant",
+    "BudgetExceeded",
+    "CompileRefused",
+    "CompiledPhenotype",
+    "Gene",
+    "PhenotypeCompiler",
+    "count_tokens",
+    "estimate_tokens",
 ]

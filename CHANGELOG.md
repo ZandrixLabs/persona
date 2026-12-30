@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- Phenotype Compiler v1 (`persona/phenotype_compiler.py`,
+  `docs/PHENOTYPE_COMPILER.md`): deterministic canonical phenotype
+  prefix with readable gene names and integer-percent values, a
+  default 96-token ceiling with deterministic shedding and a visible
+  shed log, a policy object enforced as numbers, and an expression
+  cache. Token counting takes a tokenizer callable for real counts;
+  without one it uses a labelled estimate. The user-side trait
+  allowlist is frozen and fail-closed. Synthetic examples only. No
+  privacy claim: the MIA gate (AUC \u2264 0.55) is not passed (0.908,
+  optional LoRA adapter).
+
 ## 0.1.0 — 2026-12-23
 
 Scheduled Thu 24 Dec 2026, 10:00 Asia/Riyadh. Not yet published.
