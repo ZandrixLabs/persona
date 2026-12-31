@@ -1,6 +1,6 @@
 """Persona: the Assistant DNA.
 
-0.1.0. Synthetic user only so far.
+0.1.1. Synthetic user only so far.
 The core is the genome (persona/genome.py): trait genes trained
 without any LLM and without user information. The LoRA adapter is an
 optional expression layer on top of it.
@@ -23,8 +23,18 @@ from .genome import (
 )
 from .keys import OwnerKeys
 from .memory import MemoryStore
+from .phenotype_compiler import (
+    BudgetAccountant,
+    BudgetExceeded,
+    CompileRefused,
+    Gene,
+    PhenotypeCompiler,
+    count_tokens,
+    estimate_tokens,
+)
+from .phenotype_compiler import Phenotype as CompiledPhenotype
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "__version__",
@@ -48,4 +58,12 @@ __all__ = [
     "save_dna",
     "train_genome",
     "verify_and_load",
+    "BudgetAccountant",
+    "BudgetExceeded",
+    "CompileRefused",
+    "CompiledPhenotype",
+    "Gene",
+    "PhenotypeCompiler",
+    "count_tokens",
+    "estimate_tokens",
 ]
