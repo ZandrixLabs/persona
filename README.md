@@ -19,7 +19,7 @@ user information by type: facts about a person belong in the
 separate memory store, never trained into the DNA. That boundary
 is enforced in the API, not just promised here.
 
-Latest release: **0.1.0**. It is early. Everything so far has run
+Latest release: **0.1.1**. It is early. Everything so far has run
 on a synthetic user, and the limits below are part of the release,
 not fine print.
 
@@ -43,11 +43,16 @@ python -m persona.cli harness
 ```
 
 `phenotype()` in the genome API returns numbers and labels — the
-expressed traits. Nothing consumes them yet. There is no renderer
-turning them into prompt text, and llmforge does not load `.dna`
-files. Those are next milestones, not hidden features.
+expressed traits. Since 0.1.1 the Phenotype Compiler
+(`persona/phenotype_compiler.py`) also renders trait genes into a
+compact, deterministic prefix a model can consume, with a policy
+object downstream code enforces as numbers. llmforge running
+locally is the default path for that prefix; a cloud provider is
+used only if the caller explicitly routes it there. llmforge does
+not load `.dna` files yet. Details are in
+`docs/PHENOTYPE_COMPILER.md`.
 
-## What 0.1.0 covers
+## What 0.1.1 covers
 
 Create, train, fine-tune, mutate, crossover, and inherit a genome.
 Derive its phenotype. Save, load, and verify a signed, encrypted,
@@ -57,13 +62,23 @@ and rollback and fork checks against a trust store. Verification
 fails closed — tampered, wrong-owner, or base-mismatched DNA is
 refused.
 
+The Phenotype Compiler v1 is the new piece in 0.1.1. It renders
+readable gene names with integer-percent values under a default
+96-token ceiling, sheds task genes before style genes when it has
+to, records every shed, and refuses rather than truncating locked
+or identity genes. The user-side trait allowlist is frozen and
+fail-closed: traits and preferences only, no facts or free text.
+Token counts without a tokenizer callable are a labelled estimate,
+not real counts. Examples are synthetic, and the compiler says
+nothing about trait adherence on a real model.
+
 An optional LoRA adapter can sit on top as an expression layer.
 It is trained on synthetic style examples against a real base
 model, and its numbers are in `docs/GENOME.md`.
 
 ## What it does not cover yet
 
-Ownership transfer. In 0.1.0 a `.dna` stays bound to its owner
+Ownership transfer. In 0.1.1 a `.dna` still stays bound to its owner
 key and a different owner is refused; verified transfer is a later
 milestone. Memory is a separate package we are building
 (engramforge) and is not in this release. Losing the owner private
@@ -96,6 +111,9 @@ with the payload encrypted to the owner.
 
 - `persona/genome.py` — the trait genome. Pure standard library,
   no model needed.
+- `persona/phenotype_compiler.py` — Phenotype Compiler v1: the
+  deterministic phenotype prefix, policy object, and budget
+  accountant.
 - `persona/bundle.py` — `.dna` create, verify, load.
 - `persona/keys.py` — owner keys. Private keys never enter the
   bundle.
@@ -106,6 +124,8 @@ with the payload encrypted to the owner.
 - `docs/FORMAT.md` — the v0 bundle format as implemented.
 - `docs/GENOME.md` — the genome layer, and where the adapter and
   the membership-inference gate sit.
+- `docs/PHENOTYPE_COMPILER.md` — the compiler, its ceiling and
+  shedding rules, and its limits.
 
 ## Contributing
 

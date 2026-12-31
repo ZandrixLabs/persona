@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "zandrix-persona"
-version = "0.1.0"
+version = "0.1.1"
 description = "Assistant DNA: trait genome and signed, encrypted, owner-bound .dna bundles"
 readme = "README.md"
 requires-python = ">=3.10"
