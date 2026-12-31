@@ -121,6 +121,7 @@ with the payload encrypted to the owner.
   live here, never in genome training.
 - `persona/training.py`, `persona/realbase.py` — the synthetic
   LoRA path and its gate measurements.
+- `docs/DNA_FILE.md` — what a `.dna` file is, in plain language.
 - `docs/FORMAT.md` — the v0 bundle format as implemented.
 - `docs/GENOME.md` — the genome layer, and where the adapter and
   the membership-inference gate sit.
